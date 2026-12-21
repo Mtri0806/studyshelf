@@ -155,7 +155,7 @@ async function publishMaterial(e){
    if(upErr) throw upErr;
   }
   const {error}=await db.from('materials').insert({
-   title,description:description||null,category:'lesson',content:{text:body},file_path:filePath,
+   title,description:description||null,category:'knowledge',content:{text:body},file_path:filePath,
    status:'published',created_by:session.user.id,user_id:session.user.id,subject,material_type:'lesson'
   });
   if(error) throw error;
