@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyShelf — Học tập & chia sẻ kiến thức</title>
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--ink:#192238;--muted:#6b758a;--line:#e7eaf1;--brand:#5b63df;--brand-soft:#eff0ff;--green:#16845b;--red:#c54b59}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{border:0;border-radius:10px;padding:10px 14px;background:var(--brand);color:white;font-weight:700;cursor:pointer}button.secondary{background:var(--brand-soft);color:var(--brand)}button.ghost{background:transparent;color:var(--muted)}button.danger{background:#fff0f1;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+header{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1160px)/2));position:sticky;top:0;z-index:5}.brand{font-size:19px;font-weight:850;display:flex;align-items:center;gap:10px}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#6571ed,#9ba4ff);color:#fff;display:grid;place-items:center}.topright{display:flex;align-items:center;gap:9px}.userlabel{font-size:12px;color:var(--muted)}
+.wrap{max-width:1160px;margin:25px auto;padding:0 20px}.hero{padding:25px 27px;border-radius:20px;background:linear-gradient(120deg,#222c58,#4e58b9);color:#fff;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:18px}.hero h1{font-size:27px;margin:4px 0 7px}.hero p{margin:0;color:#dce0ff}.hero .eyebrow{color:#bdc4ff}.hero .hero-icon{font-size:58px;opacity:.85}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:850;color:var(--brand)}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:20px}aside,.panel,.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 9px 25px #26345b08}aside{padding:12px;height:max-content;position:sticky;top:83px}.nav{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:transparent;color:#58647b;margin:3px 0;padding:11px 12px}.nav.active{background:var(--brand-soft);color:var(--brand)}main{min-width:0}.panel{padding:19px;margin-bottom:15px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel h2{font-size:17px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px}.stat{padding:15px;background:#fff;border:1px solid var(--line);border-radius:14px}.stat span{font-size:12px;color:var(--muted)}.stat b{display:block;font-size:24px;margin-top:2px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{padding:15px}.tile h3{margin:0 0 5px;font-size:15px}.tag{display:inline-block;background:#f0f1ff;color:#5962cf;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:750;margin:4px 4px 0 0}.tile p{white-space:pre-wrap;color:#58647b;margin:9px 0}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}.field label{font-size:12px;font-weight:750;color:#58647b}.field input,.field textarea,.field select,.search{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;color:var(--ink);outline:none}.field textarea{min-height:115px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus,.search:focus{border-color:#9299ef;box-shadow:0 0 0 3px #5b63df17}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.search{max-width:260px}.empty{text-align:center;padding:28px 10px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:4px}.notice{background:#f6f7ff;border:1px solid #e5e7ff;color:#59618b;padding:11px 13px;border-radius:11px;font-size:12px;margin:10px 0}.q{border:1px solid var(--line);border-radius:13px;padding:15px;margin:11px 0}.q h3{font-size:14px;margin:0 0 10px}.choice{display:flex;gap:9px;align-items:flex-start;padding:9px;border:1px solid var(--line);border-radius:9px;margin:6px 0;cursor:pointer}.choice input{margin-top:4px;accent-color:var(--brand)}.good{background:#effaf4;border-color:#8bd3ae}.bad{background:#fff1f2;border-color:#e6a1a8}.result{background:#f1f2ff;border-radius:12px;padding:15px;margin-top:13px}.result strong{font-size:25px;color:var(--brand)}.hide{display:none!important}.split{display:flex;justify-content:space-between;gap:10px;align-items:center}.authbox{max-width:440px;margin:45px auto}.authbox .panel{padding:24px}.link{color:var(--brand);font-weight:700;cursor:pointer;background:none;padding:0}.filehint{font-size:11px;color:var(--muted)}footer{text-align:center;color:#8991a2;font-size:11px;padding:22px}
+@media(max-width:760px){header{padding:0 14px}.userlabel{display:none}.wrap{padding:0 13px;margin:16px auto}.layout{display:block}.layout aside{position:static;display:flex;overflow:auto;gap:3px;margin-bottom:14px;padding:7px}.nav{white-space:nowrap;width:auto;margin:0}.cards{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:20px}.hero{padding:20px}.hero h1{font-size:22px}.hero-icon{display:none}.row{grid-template-columns:1fr}.panel{padding:15px}.search{max-width:none}}
+</style>
+<style>
+/* StudyShelf responsive mobile refinement */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+header {
+  min-height: 64px;
+  height: auto;
+  gap: 10px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  padding-bottom: 10px;
+}
+.brand { min-width: 0; font-size: clamp(16px, 4.5vw, 20px); }
+.topright { gap: 5px; flex-shrink: 0; }
+.topright button { padding: 9px 10px; font-size: 13px; }
+.wrap { width: 100%; }
+.layout { min-width: 0; }
+main { min-width: 0; width: 100%; }
+.hero { min-height: 0; }
+@media (max-width: 760px) {
+  header { padding-left: 12px; padding-right: 12px; }
+  .logo { width: 32px; height: 32px; flex: 0 0 32px; }
+  .topright { gap: 3px; }
+  .topright button { white-space: nowrap; font-size: 12px; padding: 9px 8px; }
+  .wrap { margin: 12px auto; padding: 0 12px; }
+  .layout { display: flex; flex-direction: column; gap: 12px; }
+  .layout > aside {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 7px;
+    margin: 0 0 2px;
+    border-radius: 13px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .layout > aside::-webkit-scrollbar { display: none; }
+  .layout > aside .nav {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0 12px;
+    border-radius: 10px;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .layout > aside .notice { display: none !important; }
+  .hero {
+    display: block;
+    padding: 19px 17px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+  }
+  .hero h1 { font-size: clamp(21px, 6vw, 27px); line-height: 1.2; }
+  .hero p { font-size: 13px; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .stat { min-width: 0; padding: 10px 8px; border-radius: 11px; }
+  .stat span { display: block; font-size: 10px; line-height: 1.3; }
+  .stat b { font-size: 20px; }
+  .panel { padding: 14px; border-radius: 14px; }
+  .panel h1 { font-size: 23px; line-height: 1.2; }
+  .panel h2 { font-size: 16px; }
+  .panelhead { align-items: flex-start; flex-wrap: wrap; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .tile { min-width: 0; padding: 13px; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .search { width: 100%; max-width: none; }
+  .field input, .field textarea, .field select { font-size: 16px; }
+  button { min-height: 40px; }
+  .q { padding: 12px; }
+  footer { padding: 18px 12px calc(18px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) {
+  .brand { gap: 6px; }
+  .topright button { font-size: 11px; padding: 8px 6px; }
+  .stats { gap: 5px; }
+  .stat span { font-size: 9px; }
+  .stat b { font-size: 18px; }
+}
+</style>
+
+</head>
+<body>
+<header><div class="brand"><div class="logo">S</div>StudyShelf</div><div class="topright"><span class="userlabel" id="who">Khách truy cập</span><button class="secondary" id="accountBtn">Đăng nhập</button><button class="ghost" id="adminBtn">⚙ Admin</button></div></header>
+<div class="wrap" id="root"></div>
+<footer>StudyShelf · Bản demo tương tác · Dữ liệu đang lưu trên trình duyệt hiện tại</footer>
+<script>
+const $=s=>document.querySelector(s), read=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}}, esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let docs=read('ss2_docs'), qs=read('ss2_qs'), users=read('ss2_users'), current=localStorage.getItem('ss2_current')||'', view='home', admin=false, test=null, submitted=false, picked={};
+const persist=()=>{localStorage.setItem('ss2_docs',JSON.stringify(docs));localStorage.setItem('ss2_qs',JSON.stringify(qs));localStorage.setItem('ss2_users',JSON.stringify(users))};
+const me=()=>users.find(u=>u.email===current);
+function syncTop(){let u=me();$('#who').textContent=u?'Xin chào, '+u.name:'Khách truy cập';$('#accountBtn').textContent=u?'Tài khoản':'Đăng nhập'}
+function shellNav(){return `<aside>${(admin?[['dashboard','▦','Tổng quan'],['publish','＋','Đăng kiến thức'],['makequiz','✎','Tạo câu hỏi'],['manage','☷','Quản lý nội dung']]:[['home','⌂','Trang chủ'],['library','▤','Thư viện kiến thức'],['quiz','▣','Luyện kiểm tra'],['my','☆','Góc của tôi']]).map(([id,ic,t])=>`<button class="nav ${view===id?'active':''}" data-view="${id}">${ic} &nbsp;${t}</button>`).join('')}${admin?'<div class="notice">Bạn đang ở chế độ quản trị. Nội dung xuất bản sẽ hiển thị trong thư viện người dùng.</div>':'<div class="notice">Bạn có thể học và làm bài mà không cần đăng nhập. Đăng ký để lưu mục yêu thích trên thiết bị này.</div>'}</aside>`}
+function go(v){view=v;render()}
+function frame(content){$('#root').innerHTML=`<div class="layout">${shellNav()}<main>${content}</main></div>`;document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view))}
+function empty(t,d){return `<div class="empty"><b>${t}</b>${d}</div>`}
+function publicHome(){return `<div class="hero"><div><div class="eyebrow">YOUR LEARNING SPACE</div><h1>Học tập chủ động, tiến bộ mỗi ngày.</h1><p>Khám phá kiến thức, ôn tập và kiểm tra mức độ hiểu bài.</p></div><div class="hero-icon">✦</div></div><div class="stats"><div class="stat"><span>Bài học đã xuất bản</span><b>${docs.length}</b></div><div class="stat"><span>Câu hỏi trong kho</span><b>${qs.length}</b></div><div class="stat"><span>Môn học</span><b>${new Set([...docs.map(d=>d.subject),...qs.map(q=>q.subject)]).size}</b></div></div><div class="panel"><div class="panelhead"><h2>📚 Kiến thức mới</h2><button class="secondary" onclick="go('library')">Xem thư viện</button></div>${docCards(docs.slice(-4).reverse())}</div><div class="panel"><div class="panelhead"><h2>🧠 Sẵn sàng kiểm tra?</h2><button onclick="go('quiz')">Luyện tập ngay</button></div><p class="muted">Chọn môn học và số câu để tạo một lượt kiểm tra từ ngân hàng câu hỏi.</p></div>`}
+function docCards(arr){return arr.length?`<div class="cards">${arr.map(d=>`<article class="tile"><div class="split"><span class="tag">${esc(d.subject)}</span><span class="small muted">${esc(d.date||'')}</span></div><h3 style="margin-top:9px">${esc(d.title)}</h3><p>${esc(d.body.slice(0,210))}${d.body.length>210?'…':''}</p>${d.fileName?`<div class="small muted">📎 Tệp đính kèm: ${esc(d.fileName)}</div>`:''}<button class="secondary" style="margin-top:10px" onclick="readDoc(${d.id})">Đọc bài học</button></article>`).join('')}</div>`:empty('Chưa có bài học được xuất bản','Admin chưa đăng nội dung nào.')}
+function render(){
+syncTop();
+if(admin){
+let content='';
+if(view==='dashboard')content=`<div class="panel"><div class="eyebrow">ADMIN WORKSPACE</div><h1>Trung tâm quản trị</h1><p class="muted">Quản lý nội dung đang được chia sẻ với cộng đồng học tập.</p></div><div class="stats"><div class="stat"><span>Bài kiến thức</span><b>${docs.length}</b></div><div class="stat"><span>Câu hỏi</span><b>${qs.length}</b></div><div class="stat"><span>Tài khoản demo</span><b>${users.length}</b></div></div><div class="panel"><h2>Thao tác nhanh</h2><div class="actions" style="margin-top:12px"><button onclick="go('publish')">＋ Đăng kiến thức</button><button class="secondary" onclick="go('makequiz')">✎ Tạo câu hỏi</button><button class="secondary" onclick="go('manage')">Quản lý nội dung</button></div></div>`;
+if(view==='publish')content=`<div class="panel"><div class="eyebrow">CONTENT MANAGER</div><h1>Đăng tải kiến thức</h1><p class="muted">Tạo bài học và xuất bản vào thư viện người dùng.</p><form id="docForm"><div class="row"><div class="field"><label>Tiêu đề bài học</label><input name="title" required placeholder="VD: Tổng hợp công thức lượng giác"></div><div class="field"><label>Môn học</label><input name="subject" required placeholder="VD: Toán 11"></div></div><div class="field"><label>Nội dung kiến thức</label><textarea name="body" required placeholder="Nhập nội dung, công thức, ví dụ..."></textarea></div><div class="field"><label>Tệp tài liệu (demo chọn tệp)</label><input type="file" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt"></div><div class="filehint">Bản demo chỉ lưu tên tệp, chưa tải tệp lên máy chủ.</div><button style="margin-top:12px">Xuất bản bài học</button></form></div>`;
+if(view==='makequiz')content=`<div class="panel"><div class="eyebrow">QUESTION BUILDER</div><h1>Tạo câu hỏi</h1><form id="qForm"><div class="row"><div class="field"><label>Môn học</label><input name="subject" required placeholder="VD: Vật lí 11"></div><div class="field"><label>Chủ đề</label><input name="topic" placeholder="VD: Sóng cơ"></div></div><div class="field"><label>Câu hỏi</label><textarea name="text" required placeholder="Nhập nội dung câu hỏi..."></textarea></div><div class="row">${[0,1,2,3].map(i=>`<div class="field"><label>Đáp án ${'ABCD'[i]}</label><input name="c${i}" required></div>`).join('')}</div><div class="field"><label>Đáp án đúng</label><select name="correct">${[0,1,2,3].map(i=>`<option value="${i}">${'ABCD'[i]}</option>`).join('')}</select></div><div class="field"><label>Giải thích</label><textarea name="explain" style="min-height:70px" placeholder="Giải thích đáp án (không bắt buộc)"></textarea></div><button>Lưu câu hỏi vào ngân hàng</button></form></div>`;
+if(view==='manage')content=`<div class="panel"><div class="panelhead"><h1>Quản lý bài học</h1><span class="tag">${docs.length} bài</span></div>${docs.length?docs.slice().reverse().map(d=>`<div class="tile" style="margin:9px 0"><div class="split"><div><b>${esc(d.title)}</b><div class="tag">${esc(d.subject)}</div></div><button class="danger" onclick="removeDoc(${d.id})">Xóa</button></div></div>`).join(''):empty('Chưa có bài học','Hãy đăng bài đầu tiên.')}</div><div class="panel"><div class="panelhead"><h2>Ngân hàng câu hỏi</h2><span class="tag">${qs.length} câu</span></div>${qs.length?qs.slice().reverse().map(q=>`<div class="tile" style="margin:9px 0"><div class="split"><b>${esc(q.text)}</b><button class="danger" onclick="removeQ(${q.id})">Xóa</button></div><span class="tag">${esc(q.subject)}</span></div>`).join(''):empty('Chưa có câu hỏi','Tạo câu hỏi để mở bài kiểm tra.')}</div>`;
+frame(content);
+$('#docForm')?.addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),file=f.get('file');docs.push({id:Date.now(),title:f.get('title').trim(),subject:f.get('subject').trim(),body:f.get('body').trim(),fileName:file&&file.name?file.name:'',date:new Date().toLocaleDateString('vi-VN')});persist();alert('Đã xuất bản bài học trong bản demo!');go('manage')});
+$('#qForm')?.addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);qs.push({id:Date.now(),subject:f.get('subject').trim(),topic:f.get('topic').trim(),text:f.get('text').trim(),choices:[0,1,2,3].map(i=>f.get('c'+i).trim()),correct:+f.get('correct'),explain:f.get('explain').trim()});persist();alert('Đã lưu câu hỏi!');go('makequiz')});
+return;
+}
+if(view==='home')frame(publicHome());
+if(view==='library')frame(`<div class="panel"><div class="eyebrow">KNOWLEDGE LIBRARY</div><h1>Thư viện kiến thức</h1><p class="muted">Tài liệu và bài học do StudyShelf chia sẻ.</p><input class="search" id="searchDocs" placeholder="Tìm theo tên bài hoặc môn học..." style="max-width:100%;margin:10px 0 14px">${'<div id="docResults"></div>'}</div>`),$('#docResults').innerHTML=docCards(docs),$('#searchDocs').oninput=e=>$('#docResults').innerHTML=docCards(docs.filter(d=>(d.title+d.subject+d.body).toLowerCase().includes(e.target.value.toLowerCase())));
+if(view==='quiz')frame(`<div class="panel"><div class="eyebrow">PRACTICE MODE</div><h1>Luyện kiểm tra</h1><p class="muted">Tạo bài kiểm tra từ câu hỏi đã được Admin xuất bản.</p><div class="row"><div class="field"><label>Môn học</label><select id="subject"><option value="all">Tất cả môn</option>${[...new Set(qs.map(q=>q.subject))].map(s=>`<option>${esc(s)}</option>`).join('')}</select></div><div class="field"><label>Số câu</label><select id="count"><option value="5">5 câu</option><option value="10">10 câu</option><option value="all">Tất cả</option></select></div></div><button id="start" ${qs.length?'':'disabled'}>Bắt đầu kiểm tra →</button><div class="notice">${qs.length} câu hỏi hiện có trong ngân hàng.</div></div>`);
+if(view==='my')frame(`<div class="panel"><div class="eyebrow">PERSONAL SPACE</div><h1>Góc của tôi</h1>${me()?`<p>Xin chào <b>${esc(me().name)}</b> (${esc(me().email)}).</p><p class="muted">Bản demo hiện lưu tài khoản trên trình duyệt này. Tính năng đồng bộ đa thiết bị sẽ cần máy chủ.</p><button class="secondary" onclick="logout()">Đăng xuất</button>`:`<p class="muted">Bạn đang dùng với tư cách khách. Đăng ký để tạo hồ sơ học tập trên thiết bị này.</p><button onclick="auth('register')">Đăng ký tài khoản</button>`}</div>`);
+$('#start')?.addEventListener('click',()=>{let s=$('#subject').value,pool=qs.filter(q=>s==='all'||q.subject===s).sort(()=>Math.random()-.5),c=$('#count').value;test=pool.slice(0,c==='all'?pool.length:+c);picked={};submitted=false;renderTest()});
+}
+function readDoc(id){let d=docs.find(x=>x.id===id);if(!d)return;$('#root').innerHTML=`<div class="panel"><button class="secondary" onclick="go('library')">← Quay lại thư viện</button><div class="eyebrow" style="margin-top:20px">${esc(d.subject)}</div><h1>${esc(d.title)}</h1><p class="muted small">Đăng ngày ${esc(d.date||'')}</p><div style="white-space:pre-wrap;margin-top:20px">${esc(d.body)}</div>${d.fileName?`<div class="notice">📎 Tệp được ghi nhận: ${esc(d.fileName)}. Bản demo chưa lưu nội dung tệp.</div>`:''}</div>`}
+function renderTest(){let r=`<div class="panel"><button class="secondary" onclick="test=null;render()">← Thoát bài kiểm tra</button><h1 style="margin-top:15px">Bài kiểm tra</h1><p class="muted">${test.length} câu hỏi</p><form id="testForm">${test.map((q,i)=>`<div class="q"><h3>Câu ${i+1}. ${esc(q.text)}</h3>${q.choices.map((c,j)=>`<label class="choice ${submitted&&j===q.correct?'good':''} ${submitted&&picked[i]===j&&j!==q.correct?'bad':''}"><input type="radio" name="q${i}" value="${j}" ${picked[i]===j?'checked':''} ${submitted?'disabled':''}><span><b>${'ABCD'[j]}.</b> ${esc(c)}</span></label>`).join('')}${submitted?`<div class="small muted">Đáp án: <b>${'ABCD'[q.correct]}</b>${q.explain?' · '+esc(q.explain):''}</div>`:''}</div>`).join('')}${submitted?`<div class="result">Kết quả của bạn<br><strong>${test.filter((q,i)=>picked[i]===q.correct).length}/${test.length}</strong><div>${Math.round(100*test.filter((q,i)=>picked[i]===q.correct).length/test.length)}% chính xác</div><button type="button" style="margin-top:12px" onclick="test=null;render()">Hoàn thành</button></div>`:`<button>Nộp bài</button>`}</form></div>`;$('#root').innerHTML=r;$('#testForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);test.forEach((q,i)=>{let v=f.get('q'+i);if(v!==null)picked[i]=+v});submitted=true;renderTest()}}
+function auth(kind){let reg=kind==='register';$('#root').innerHTML=`<div class="authbox"><div class="panel"><button class="ghost" onclick="render()">← Quay lại</button><div class="eyebrow" style="margin-top:15px">STUDYSHELF ACCOUNT</div><h1>${reg?'Tạo tài khoản':'Đăng nhập'}</h1><form id="authForm">${reg?'<div class="field"><label>Tên hiển thị</label><input name="name" required></div>':''}<div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field"><label>Mật khẩu</label><input name="password" type="password" minlength="4" required></div><button style="width:100%">${reg?'Đăng ký':'Đăng nhập'}</button></form><p class="small muted" style="margin-top:13px">${reg?'Đã có tài khoản?':'Chưa có tài khoản?'} <button class="link" onclick="auth('${reg?'login':'register'}')">${reg?'Đăng nhập':'Đăng ký'}</button></p><div class="notice">Đây là tài khoản demo lưu trên trình duyệt, không dùng mật khẩu thật.</div></div></div>`;$('#authForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),email=f.get('email').trim().toLowerCase(),u=users.find(x=>x.email===email);if(reg){if(u){alert('Email này đã đăng ký.');return}users.push({name:f.get('name').trim(),email,password:f.get('password')});persist()}else if(!u||u.password!==f.get('password')){alert('Thông tin đăng nhập chưa đúng.');return}current=email;localStorage.setItem('ss2_current',current);render()}}
+function logout(){current='';localStorage.removeItem('ss2_current');render()}
+function adminLogin(){let p=prompt('Nhập mật khẩu Admin demo:');if(p===null)return;if(p!=='shelf-demo-2026'){alert('Mật khẩu demo chưa đúng.');return}admin=true;view='dashboard';render()}
+function removeDoc(id){if(confirm('Xóa bài học này?')){docs=docs.filter(d=>d.id!==id);persist();render()}}
+function removeQ(id){if(confirm('Xóa câu hỏi này?')){qs=qs.filter(q=>q.id!==id);persist();render()}}
+$('#adminBtn').onclick=()=>admin? (admin=false,view='home',render()):adminLogin();
+$('#accountBtn').onclick=()=>me()?go('my'):auth('login');
+render();
+</script></body></html>
